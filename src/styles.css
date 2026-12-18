@@ -1,0 +1,114 @@
+:root{color-scheme:light;
+--bg:light-dark(#fdfafb,#141014);--card:light-dark(#fff,#1c161a);--raised:light-dark(#f6eff2,#261e23);
+--ink:light-dark(#1a1016,#f6e9ef);--ink2:light-dark(#5a4550,#cbb6c1);--mute:light-dark(#7d6571,#a48d99);
+--line:color-mix(in srgb,var(--ink) 10%,transparent);
+--band:light-dark(#ffb3cf,#0b080a);--bink:light-dark(#1a1016,#ffb3cf);
+--acc:light-dark(#d6246a,#ff5c9a);--onacc:light-dark(#fff,#1a1016);
+--bad:light-dark(#c62828,#ff6b6b);
+--ease:cubic-bezier(.22,1,.36,1);
+--wood:light-dark(#8a5a3c,#3d2a20);--sky:light-dark(#bfe6f7,#1a2142);--sun:light-dark(#ffd166,#f4e7b0);--cloud:light-dark(#fff,#262f5c);--star:light-dark(transparent,#ffe9a8)}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sarabun,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Prompt,Sarabun,sans-serif;line-height:1.1;margin:0;font-weight:500}
+button,summary{font:500 15px Sarabun,sans-serif;min-height:44px;border-radius:10px;cursor:pointer;color:inherit;transition:background-color .15s var(--ease),color .15s var(--ease),border-color .15s var(--ease)}
+button:active,summary:active{transform:scale(.98)}
+input,textarea,select{font:16px Sarabun,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;width:100%;min-height:44px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1100px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* หัวเว็บ */
+header{position:relative;background:var(--band);color:var(--bink);padding:0 16px;border-bottom:24px solid var(--wood);overflow:hidden}
+header::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--bink) 9%,transparent);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Crect width='4' height='4'/%3E%3Crect x='14' y='14' width='4' height='4'/%3E%3C/svg%3E") 0 0/28px 28px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Crect width='4' height='4'/%3E%3Crect x='14' y='14' width='4' height='4'/%3E%3C/svg%3E") 0 0/28px 28px}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:color-mix(in srgb,var(--wood) 70%,#000)}
+.top{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46%);column-gap:32px;align-items:end;min-height:320px}
+.intro{padding:40px 0 32px;align-self:center}
+.scene{display:block;width:100%;height:auto;shape-rendering:crispEdges}
+header h1{font-size:clamp(30px,5vw,44px)}
+header p{margin:8px 0 0;color:color-mix(in srgb,var(--bink) 78%,transparent)}
+.todayline{font-size:15px}.todayline b{font-weight:500;color:var(--bink)}
+.intro .bar{margin-top:20px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tabs{display:flex;background:color-mix(in srgb,var(--bink) 10%,transparent);border-radius:12px;padding:4px}
+.tabs button{border:0;background:none;color:var(--bink);padding:0 20px;min-height:40px;border-radius:8px}
+.tabs button[aria-selected=true]{background:var(--bink);color:var(--band)}
+.new{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--acc);color:var(--onacc);padding:0 20px}
+.new:hover{background:color-mix(in srgb,var(--acc) 88%,#000)}
+.ghost{border:1px solid color-mix(in srgb,var(--bink) 40%,transparent);background:none;color:var(--bink);padding:0 16px}
+.ghost:hover{background:color-mix(in srgb,var(--bink) 8%,transparent)}
+#q{max-width:240px;background:color-mix(in srgb,var(--card) 70%,transparent);border-color:transparent;color:var(--ink)}
+#q::placeholder{color:var(--mute)}
+
+/* แผ่นปฏิทินฉีกของวันนี้ */
+.perf{position:absolute;left:0;right:0;bottom:-3px;height:6px;background:radial-gradient(circle,var(--card) 2px,transparent 2.5px) 4px 0/10px 6px repeat-x}
+@media(max-width:760px){
+  .top{grid-template-columns:minmax(0,1fr);min-height:0}.intro{padding:28px 0 8px}.scene{max-width:440px;margin:0 auto}
+  #q{max-width:none;margin-left:0}
+  header p{margin-bottom:16px}
+}
+
+/* รายการ */
+main{padding:8px 16px 48px}
+.month{font-size:20px;margin:32px 0 8px;color:var(--mute)}
+.ev{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.date{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-align:center;align-self:start}
+.date i{display:block;font:500 12px/1 Prompt,sans-serif;font-style:normal;color:#fff;padding:4px 0 8px;position:relative}
+.date i .perf{bottom:-3px;height:6px;background-size:8px 6px;background-position:2px 0}
+.date b{display:block;font:600 26px/1 Prompt,sans-serif;font-variant-numeric:tabular-nums;margin-top:8px}
+.date>span{display:block;font-size:13px;color:var(--mute);padding:4px 0 8px}
+.ev h3{font-size:18px}
+.meta{color:var(--ink2);font-size:14px;margin:4px 0 4px}
+.note{color:var(--ink2)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:flex-start}
+.acts button,.send summary{border:1px solid var(--line);background:var(--card);padding:0 12px;min-height:40px;display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.acts button:hover,.send summary:hover{background:var(--raised)}
+.send summary{list-style:none;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.send summary:hover{background:color-mix(in srgb,var(--ink) 86%,var(--bg))}
+.send summary::-webkit-details-marker{display:none}
+.send[open] summary svg.ch{transform:rotate(180deg)}
+.send summary svg.ch{width:16px;height:16px;transition:transform .15s var(--ease)}
+.menu{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.menu a,.menu button{border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;padding:0 12px;min-height:40px;display:inline-flex;align-items:center;font:500 14px Sarabun,sans-serif;border-radius:8px}
+.menu a:hover,.menu button:hover{background:var(--raised)}
+.past{opacity:.55}
+.empty{padding:48px 0;color:var(--mute);text-align:center}
+.status{font-size:13px;color:var(--mute);margin:12px 0 0}
+.seg{display:inline-flex;gap:4px;margin-top:20px;background:var(--raised);border-radius:12px;padding:4px}
+.seg button{border:0;background:none;padding:0 16px;min-height:36px;font-size:14px;border-radius:8px;color:var(--ink2)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+
+/* ปฏิทินรายเดือน */
+.calhead{display:flex;align-items:center;gap:8px;margin:20px 0 12px}
+.calhead h2{font-size:24px;flex:1}
+.calhead button{border:1px solid var(--line);background:var(--card);min-width:44px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center}
+.calhead button:hover{background:var(--raised)}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.grid>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:104px;padding:8px;font-size:13px;cursor:pointer;transition:background-color .15s var(--ease)}
+.grid>div:not(.dow):hover{background:var(--raised)}
+.grid .dow{min-height:0;padding:8px 4px;text-align:center;font-weight:500;background:var(--raised);cursor:default;color:var(--ink2)}
+.grid .out{background:color-mix(in srgb,var(--raised) 60%,transparent);color:var(--mute)}
+.n{font-weight:500;display:inline-block;min-width:24px;text-align:center;padding:0 4px;border-radius:12px;font-variant-numeric:tabular-nums}
+.today .n{background:var(--acc);color:var(--onacc)}
+.pill{display:block;width:100%;text-align:left;border:0;border-radius:4px;color:#fff;padding:2px 4px;margin-top:4px;font:500 12px/1.4 Sarabun,sans-serif;min-height:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:600px){.grid>div{min-height:64px;padding:4px}.pill{font-size:0;height:8px;padding:0;margin-top:4px}}
+
+/* หน้าต่างฟอร์ม */
+dialog{border:0;border-radius:16px;padding:24px;width:min(460px,94vw);background:var(--card);color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+dialog::backdrop{background:rgba(26,16,22,.5)}
+dialog h2{font-size:22px;margin-bottom:12px}
+label{display:block;font-weight:500;font-size:14px;margin:12px 0 4px;color:var(--ink2)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.chk{display:flex;gap:8px;align-items:center;margin-top:12px;color:var(--ink)}
+.chk input{width:20px;height:20px;min-height:0;accent-color:var(--acc)}
+.cols{display:flex;gap:8px;flex-wrap:wrap}
+.cols button{width:36px;height:36px;min-height:0;border-radius:18px;border:0;box-shadow:inset 0 0 0 1px var(--line)}
+.cols button[aria-pressed=true]{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
+.foot{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.foot .save{background:var(--acc);color:var(--onacc);border:0;padding:0 24px}
+.foot .save:hover{background:color-mix(in srgb,var(--acc) 88%,#000)}
+.foot .cancel{background:var(--raised);border:0;padding:0 20px}
+.foot .del{background:none;border:1px solid color-mix(in srgb,var(--bad) 50%,transparent);color:var(--bad);padding:0 16px;margin-left:auto}
+.foot .edit{background:none;border:1px solid var(--line);color:var(--ink);padding:0 16px;margin-left:auto}
+.dot{display:inline-block;width:12px;height:12px;border-radius:6px;margin-right:8px;vertical-align:2px}
