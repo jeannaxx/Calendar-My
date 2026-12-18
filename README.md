@@ -18,7 +18,7 @@ npm run dev
 npm run deploy
 ```
 
-build แล้ว push ขึ้น branch `gh-pages` เว็บอยู่ที่ https://jeannaxx.github.io/Calendar-My/
+build แล้ว push ขึ้น branch `gh-pages` เว็บอยู่ที่ https://gh.natthaya.online/
 
 ## ไฟล์
 

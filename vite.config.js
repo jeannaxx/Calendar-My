@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// BASE_PATH มาจาก GitHub Actions (/Calendar-My/) ตอนใช้โดเมนของตัวเองให้เป็น "/"
+// เว็บอยู่ที่ https://gh.natthaya.online/ จึงใช้ base "/"
 export default defineConfig({
   base: process.env.BASE_PATH || '/',
   plugins: [react()],
