@@ -12,6 +12,14 @@ npm run dev
 
 เติม `?h=21` ท้ายลิงก์เพื่อลองดูฉากตามชั่วโมงที่ต้องการ
 
+## เอาขึ้นเว็บ
+
+```
+npm run deploy
+```
+
+build แล้ว push ขึ้น branch `gh-pages` เว็บอยู่ที่ https://jeannaxx.github.io/Calendar-My/
+
 ## ไฟล์
 
 - `src/App.jsx` หน้าเว็บทั้งหมด
